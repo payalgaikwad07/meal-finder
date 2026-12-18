@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
 -- 2. Saved Meals Table (Favorites / Cookbook)
 CREATE TABLE IF NOT EXISTS saved_meals (
     id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     meal_id VARCHAR(50) NULL,
     meal_name VARCHAR(255) NOT NULL,
     meal_thumb VARCHAR(500),
@@ -20,24 +20,15 @@ CREATE TABLE IF NOT EXISTS saved_meals (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS unique_user_meal_idx ON saved_meals (user_id, meal_id) WHERE meal_id IS NOT NULL;
 
--- 3. Wishlist Table
-CREATE TABLE IF NOT EXISTS wishlist (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-    meal_id VARCHAR(50) NULL,
-    meal_name VARCHAR(255) NOT NULL,
-    meal_thumb VARCHAR(500),
-    is_ai_generated BOOLEAN DEFAULT FALSE,
-    recipe_details JSONB,
-    added_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-CREATE UNIQUE INDEX IF NOT EXISTS unique_user_wishlist_idx ON wishlist (user_id, meal_id) WHERE meal_id IS NOT NULL;
-
--- 4. Search History Table
+-- 3. Search History Table
 CREATE TABLE IF NOT EXISTS search_history (
     id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     query_text VARCHAR(255) NOT NULL,
     search_type VARCHAR(50) NOT NULL,
     searched_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+SELECT *
+FROM search_history
+WHERE user_id = 101;
